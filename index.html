@@ -665,7 +665,7 @@
             <ol class="mobile-pair-steps">
                 <li>Open the installed Elite Signature Capture app.</li>
                 <li>Enter the code above and confirm the displayed customer name.</li>
-                <li>Let the customer sign, then tap <strong>Send Signature</strong> on the phone.</li>
+                <li>Let the customer sign, then tap <strong>Send Signature</strong> on the phone. The website saves the completed record automatically.</li>
             </ol>
             <span class="mobile-pair-status" id="mobilePairStatus">Preparing a secure mobile connection…</span>
             <div class="mobile-pair-actions">
@@ -987,9 +987,16 @@
 
     async function openMobileSignaturePairing() {
         const customerName = document.getElementById('custName').value.trim();
-        if (!customerName) {
-            alert('Please enter the Customer Name before connecting a mobile phone.');
-            document.getElementById('custName').focus();
+        const imei = document.getElementById('imei').value.trim();
+        const submittedBy = document.getElementById('submittedBy').value;
+        if (!customerName || !imei) {
+            alert('Please enter the Customer Name and IMEI / Serial Number before connecting a mobile phone. This lets the received signature save automatically to the correct customer record.');
+            document.getElementById(!customerName ? 'custName' : 'imei').focus();
+            return;
+        }
+        if (!isExistingRecord && !submittedBy) {
+            alert("Please select CCO in 'Device submitted by' before connecting a mobile phone. The completed record will be saved automatically when the signature arrives.");
+            document.getElementById('submittedBy').focus();
             return;
         }
         if (!auth.currentUser) {
@@ -1021,7 +1028,7 @@
         }
     }
 
-    function handleMobileSignatureSessionUpdate(snapshot, expiresAt) {
+    async function handleMobileSignatureSessionUpdate(snapshot, expiresAt) {
         const session = snapshot.val();
         if (!session || mobileSignatureReceived) return;
         if (Date.now() > (session.expiresAt || expiresAt || 0)) {
@@ -1034,13 +1041,26 @@
         mobileSignatureReceived = true;
         customerSignatureData = dataUrl;
         updateSignaturePanel();
-        setSignatureRecordStatus('Signature received wirelessly from mobile. Save or print the record to attach it to this customer.');
-        const modal = document.getElementById('mobileSignaturePairModal');
-        modal.classList.add('is-complete');
-        setMobilePairStatus('Signature received successfully. It is now displayed in the Maintenance app and ready to download.', 'success');
+        setSignatureRecordStatus('Signature received wirelessly from mobile. Saving it automatically to the customer record…');
+        setMobilePairStatus('Signature received. Saving the customer record automatically…');
 
-        // Tell the phone its upload arrived; the image stays in the active record after Save / Print.
-        mobileSignatureSessionRef.update({ status: 'received', receivedAt: firebase.database.ServerValue.TIMESTAMP }).catch(() => {});
+        try {
+            // Name, IMEI and (for new records) CCO are checked before pairing starts.
+            // This saves the signature and the currently completed form without another Save Record click.
+            const saved = await saveData();
+            if (!saved) throw new Error('The customer record could not be saved.');
+
+            const modal = document.getElementById('mobileSignaturePairModal');
+            modal.classList.add('is-complete');
+            setSignatureRecordStatus('Signature received and saved automatically to the customer record. It is ready to download.');
+            setMobilePairStatus('Signature and customer record saved successfully. The PNG is ready to download.', 'success');
+            // Let the phone know that both receipt and permanent record save completed.
+            mobileSignatureSessionRef.update({ status: 'saved', recordSavedAt: firebase.database.ServerValue.TIMESTAMP }).catch(() => {});
+        } catch (error) {
+            const detail = error && error.message ? ': ' + error.message : '';
+            setSignatureRecordStatus('Signature was received, but automatic record save failed' + detail + '. Please check the form and try again.');
+            setMobilePairStatus('Signature received, but automatic record save failed' + detail, 'error');
+        }
     }
 
     function expireMobileSignatureSession() {
@@ -1878,5 +1898,5 @@
     }
 </script>
 
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a553a6997ce80cf5',t:'MTc5Mzc5NTY0NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a553a6997ce80cf5',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5cecda12a08da60',t:'MTc5NTA4Njk5MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5cecda12a08da60',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
