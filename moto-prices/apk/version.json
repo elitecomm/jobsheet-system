@@ -1,13 +1,13 @@
 {
     "admin":  {
-                  "versionCode":  10,
-                  "versionName":  "1.9",
+                  "versionCode":  11,
+                  "versionName":  "1.10",
                   "apkUrl":  "https://elitecomm.in/moto-prices/apk/MotoPriceFinder-Admin.apk",
                   "notes":  "Includes Specs tab, Software (Wk-49) tab, and in-app auto-updater."
               },
     "user":  {
-                 "versionCode":  6,
-                 "versionName":  "1.5",
+                 "versionCode":  7,
+                 "versionName":  "1.6",
                  "apkUrl":  "https://elitecomm.in/moto-prices/apk/MotoPriceFinder-User.apk",
                  "notes":  "Includes Specs tab, Software (Wk-49) tab, and in-app auto-updater."
              }
