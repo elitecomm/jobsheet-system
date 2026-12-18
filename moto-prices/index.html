@@ -502,6 +502,7 @@
       .bottom-nav, .mobile-est-bar { display: none !important; }
       .container { padding: 14px 16px 32px; }
       .filter-grid { grid-template-columns: 1.5fr 1.1fr 0.95fr 0.95fr 0.85fr; }
+      .filter-grid.filter-grid-3 { grid-template-columns: 1.6fr 1fr 1fr; }
       .field.span2 { grid-column: auto; }
       .workspace-grid { grid-template-columns: minmax(0, 1fr) 330px; gap: 12px; }
       .estimate-panel { display: block; position: sticky; top: 62px; }
@@ -521,7 +522,7 @@
       <div class="brand">
         <img class="brand-logo" src="data:image/png;base64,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" alt="Motorola" />
         <div>
-          <div class="brand-title">Moto Price Finder</div>
+          <div class="brand-title">Moto Price Finder <span id="apkVerBadge" style="display:none;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;background:var(--blue-bg);color:var(--blue);vertical-align:middle;margin-left:4px;"></span></div>
           <div class="brand-sub" id="headerSubtitle">Offline Spare Parts</div>
         </div>
       </div>
@@ -624,10 +625,33 @@
     <!-- SPECS VIEW -->
     <section class="view" id="view-specs">
       <div class="card">
-        <div class="search-wrap">
-          <span class="search-ico">📱</span>
-          <input type="search" id="specSearchInput" class="ctrl" placeholder="Search Market Name, Model No (XT...), Processor, Camera, or Battery…" autocomplete="off" />
-          <button class="clear-x" id="clearSpecSearchBtn">×</button>
+        <div class="filter-grid filter-grid-3">
+          <div class="field span2">
+            <label for="specSearchInput">Search Specs / Processor / Camera</label>
+            <div class="search-wrap">
+              <span class="search-ico">📱</span>
+              <input type="search" id="specSearchInput" class="ctrl" placeholder="Search Market Name, Model No (XT...), Processor, Camera, or Battery…" autocomplete="off" />
+              <button class="clear-x" id="clearSpecSearchBtn">×</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="specMarketInput">Market Name</label>
+            <div class="combo-wrap">
+              <input type="text" id="specMarketInput" class="ctrl" placeholder="All Market Names" autocomplete="off" />
+              <button type="button" class="combo-clear" id="specMarketClearBtn" title="Clear market">×</button>
+              <span class="combo-arrow">▾</span>
+              <div class="combo-menu" id="specMarketMenu"></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="specModelNoInput">Model Number</label>
+            <div class="combo-wrap">
+              <input type="text" id="specModelNoInput" class="ctrl" placeholder="All Model Nos" autocomplete="off" />
+              <button type="button" class="combo-clear" id="specModelNoClearBtn" title="Clear model">×</button>
+              <span class="combo-arrow">▾</span>
+              <div class="combo-menu" id="specModelNoMenu"></div>
+            </div>
+          </div>
         </div>
         <div class="spec-chips" id="specChips">
           <button class="schip active" data-series="">All Models</button>
@@ -653,10 +677,33 @@
         <span id="swCountBanner">—</span>
       </div>
       <div class="card">
-        <div class="search-wrap">
-          <span class="search-ico">💾</span>
-          <input type="search" id="swSearchInput" class="ctrl" placeholder="Search Market Name, Model No (XT...), Internal Name, Android Version, or SW Build…" autocomplete="off" />
-          <button class="clear-x" id="clearSwSearchBtn">×</button>
+        <div class="filter-grid filter-grid-3">
+          <div class="field span2">
+            <label for="swSearchInput">Search Software / Build / Codename</label>
+            <div class="search-wrap">
+              <span class="search-ico">💾</span>
+              <input type="search" id="swSearchInput" class="ctrl" placeholder="Search Market Name, Model No (XT...), Internal Name, Android Version, or SW Build…" autocomplete="off" />
+              <button class="clear-x" id="clearSwSearchBtn">×</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="swMarketInput">Market Name</label>
+            <div class="combo-wrap">
+              <input type="text" id="swMarketInput" class="ctrl" placeholder="All Market Names" autocomplete="off" />
+              <button type="button" class="combo-clear" id="swMarketClearBtn" title="Clear market">×</button>
+              <span class="combo-arrow">▾</span>
+              <div class="combo-menu" id="swMarketMenu"></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="swModelNoInput">Model Number</label>
+            <div class="combo-wrap">
+              <input type="text" id="swModelNoInput" class="ctrl" placeholder="All Model Nos" autocomplete="off" />
+              <button type="button" class="combo-clear" id="swModelNoClearBtn" title="Clear model">×</button>
+              <span class="combo-arrow">▾</span>
+              <div class="combo-menu" id="swModelNoMenu"></div>
+            </div>
+          </div>
         </div>
         <div class="spec-chips" id="swChips">
           <button class="schip active" data-android="">All Versions</button>
@@ -1171,8 +1218,12 @@
       specImages: {},
       specQuery: '',
       specSeries: '',
+      specMarket: '',
+      specModelNo: '',
       swQuery: '',
       swAndroid: '',
+      swMarket: '',
+      swModelNo: '',
       compareSet: [],
       filtered: [],
       categories: [],
@@ -1284,6 +1335,8 @@
 
       populateDropdowns();
       runSearch(true);
+      if (typeof syncSpecCombos === 'function') syncSpecCombos();
+      if (typeof syncSwCombos === 'function') syncSwCombos();
       renderSpecs();
       renderSoftware();
       renderEstimatePanels();
@@ -1348,8 +1401,89 @@
       $('modelNoClearBtn').classList.toggle('show', !!state.modelNoFilter);
     }
     function closeComboMenus() {
-      $('marketMenu').classList.remove('open');
-      $('modelNoMenu').classList.remove('open');
+      document.querySelectorAll('.combo-menu').forEach((m) => m.classList.remove('open'));
+    }
+
+    // Reusable linked Market Name <-> Model Number searchable dropdowns
+    function initLinkedModelCombos(cfg) {
+      const mInput = $(cfg.marketInputId), mClear = $(cfg.marketClearBtnId), mMenu = $(cfg.marketMenuId);
+      const nInput = $(cfg.modelInputId), nClear = $(cfg.modelClearBtnId), nMenu = $(cfg.modelMenuId);
+      if (!mInput || !nInput) return () => {};
+
+      const syncInputs = () => {
+        const curM = cfg.getMarket(), curN = cfg.getModelNo();
+        mInput.value = curM; mClear.classList.toggle('show', !!curM);
+        nInput.value = curN; nClear.classList.toggle('show', !!curN);
+      };
+
+      const renderMarket = (q = '') => {
+        const rows = cfg.getRows();
+        const uniq = Array.from(new Set(rows.map((r) => r.market_name).filter(Boolean))).sort((a, b) => a.localeCompare(b));
+        const ql = q.trim().toLowerCase();
+        const filtered = ql
+          ? uniq.filter((mn) => mn.toLowerCase().includes(ql) || rows.some((r) => r.market_name === mn && (`${r.model_no || ''} ${r.internal_name || ''}`.toLowerCase().includes(ql))))
+          : uniq;
+        const curM = cfg.getMarket();
+        const allOpt = ql ? '' : `<div class="combo-opt ${curM === '' ? 'active' : ''}" data-val=""><span>All Market Names</span></div>`;
+        if (!filtered.length && !allOpt) { mMenu.innerHTML = `<div class="combo-empty">No matching Market Name</div>`; return; }
+        mMenu.innerHTML = allOpt + filtered.map((mn) => {
+          const codes = rows.filter((r) => r.market_name === mn && r.model_no).map((r) => r.model_no).join(', ');
+          return `<div class="combo-opt ${curM === mn ? 'active' : ''}" data-val="${esc(mn)}"><span>${esc(mn)}</span><small>${esc(codes)}</small></div>`;
+        }).join('');
+        mMenu.querySelectorAll('.combo-opt').forEach((opt) => {
+          opt.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            const val = opt.dataset.val || '';
+            cfg.setMarket(val);
+            cfg.setModelNo('');
+            if (val) {
+              const matches = rows.filter((r) => r.market_name === val && r.model_no);
+              if (matches.length === 1) cfg.setModelNo(matches[0].model_no);
+            }
+            syncInputs(); closeComboMenus(); cfg.onChange();
+          });
+        });
+      };
+
+      const renderModelNo = (q = '') => {
+        const rows = cfg.getRows();
+        const curM = cfg.getMarket(), curN = cfg.getModelNo();
+        const src = curM ? rows.filter((r) => r.market_name === curM) : rows;
+        const list = src.filter((r) => r.model_no).sort((a, b) => a.model_no.localeCompare(b.model_no));
+        const ql = q.trim().toLowerCase();
+        const filtered = ql ? list.filter((r) => (`${r.model_no} ${r.market_name} ${r.internal_name || ''}`.toLowerCase().includes(ql))) : list;
+        const allOpt = ql ? '' : `<div class="combo-opt ${curN === '' ? 'active' : ''}" data-val=""><span>All Model Nos</span></div>`;
+        if (!filtered.length && !allOpt) { nMenu.innerHTML = `<div class="combo-empty">No matching Model No</div>`; return; }
+        nMenu.innerHTML = allOpt + filtered.map((r) =>
+          `<div class="combo-opt ${curN === r.model_no ? 'active' : ''}" data-val="${esc(r.model_no)}"><span>${esc(r.model_no)}</span><small>${esc(r.market_name)}</small></div>`
+        ).join('');
+        nMenu.querySelectorAll('.combo-opt').forEach((opt) => {
+          opt.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            const val = opt.dataset.val || '';
+            cfg.setModelNo(val);
+            if (val) {
+              const hit = rows.find((r) => r.model_no === val);
+              if (hit && hit.market_name) cfg.setMarket(hit.market_name);
+            }
+            syncInputs(); closeComboMenus(); cfg.onChange();
+          });
+        });
+      };
+
+      mInput.addEventListener('focus', () => { closeComboMenus(); renderMarket(''); mMenu.classList.add('open'); mInput.select(); });
+      mInput.addEventListener('input', (e) => { renderMarket(e.target.value); mMenu.classList.add('open'); mClear.classList.toggle('show', !!e.target.value); });
+      mInput.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeComboMenus(); syncInputs(); mInput.blur(); } });
+      mInput.addEventListener('blur', () => { setTimeout(syncInputs, 120); });
+      mClear.addEventListener('mousedown', (e) => { e.preventDefault(); cfg.setMarket(''); cfg.setModelNo(''); syncInputs(); closeComboMenus(); cfg.onChange(); });
+
+      nInput.addEventListener('focus', () => { closeComboMenus(); renderModelNo(''); nMenu.classList.add('open'); nInput.select(); });
+      nInput.addEventListener('input', (e) => { renderModelNo(e.target.value); nMenu.classList.add('open'); nClear.classList.toggle('show', !!e.target.value); });
+      nInput.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeComboMenus(); syncInputs(); nInput.blur(); } });
+      nInput.addEventListener('blur', () => { setTimeout(syncInputs, 120); });
+      nClear.addEventListener('mousedown', (e) => { e.preventDefault(); cfg.setModelNo(''); syncInputs(); closeComboMenus(); cfg.onChange(); });
+
+      return syncInputs;
     }
     function selectMarket(val) {
       state.marketFilter = val || '';
@@ -1652,6 +1786,8 @@
       const ser = state.specSeries;
 
       const list = state.specs.filter((s) => {
+        if (state.specMarket && s.market_name !== state.specMarket) return false;
+        if (state.specModelNo && s.model_no !== state.specModelNo) return false;
         const mn = (s.market_name || '').toLowerCase();
         if (ser === 'edge' && !mn.includes('edge')) return false;
         if (ser === 'razr' && !mn.includes('razr')) return false;
@@ -1863,6 +1999,8 @@
 
       const swRows = state.models.filter((m) => m.sw_build || m.available_sw || (m.rsd_profile && m.rsd_profile !== 'Legacy / Web Verified'));
       const list = swRows.filter((m) => {
+        if (state.swMarket && m.market_name !== state.swMarket) return false;
+        if (state.swModelNo && m.model_no !== state.swModelNo) return false;
         if (andr === '5g' && m.nsa_5g !== 'Yes' && m.sa_5g !== 'Yes') return false;
         if (andr && andr !== '5g' && !(m.android_version || '').toLowerCase().includes(andr)) return false;
         if (tokens.length) {
@@ -1929,6 +2067,24 @@
         });
       });
     }
+
+    const syncSpecCombos = initLinkedModelCombos({
+      marketInputId: 'specMarketInput', marketClearBtnId: 'specMarketClearBtn', marketMenuId: 'specMarketMenu',
+      modelInputId: 'specModelNoInput', modelClearBtnId: 'specModelNoClearBtn', modelMenuId: 'specModelNoMenu',
+      getRows: () => state.specs,
+      getMarket: () => state.specMarket, setMarket: (v) => { state.specMarket = v; },
+      getModelNo: () => state.specModelNo, setModelNo: (v) => { state.specModelNo = v; },
+      onChange: () => renderSpecs(),
+    });
+
+    const syncSwCombos = initLinkedModelCombos({
+      marketInputId: 'swMarketInput', marketClearBtnId: 'swMarketClearBtn', marketMenuId: 'swMarketMenu',
+      modelInputId: 'swModelNoInput', modelClearBtnId: 'swModelNoClearBtn', modelMenuId: 'swModelNoMenu',
+      getRows: () => state.models.filter((m) => m.sw_build || m.available_sw || (m.rsd_profile && m.rsd_profile !== 'Legacy / Web Verified')),
+      getMarket: () => state.swMarket, setMarket: (v) => { state.swMarket = v; },
+      getModelNo: () => state.swModelNo, setModelNo: (v) => { state.swModelNo = v; },
+      onChange: () => renderSoftware(),
+    });
 
     if ($('swSearchInput')) {
       $('swSearchInput').addEventListener('input', (e) => {
@@ -2517,6 +2673,15 @@
       if ($('cloudKeyInput')) $('cloudKeyInput').value = cfg.key;
       if ($('cloudRefreshBtn') && cfg.url) {
         $('cloudRefreshBtn').style.display = 'inline-flex';
+      }
+      if ($('apkVerBadge') && window.AndroidBridge && window.AndroidBridge.getAppVersion) {
+        try {
+          const ver = window.AndroidBridge.getAppVersion();
+          if (ver) {
+            $('apkVerBadge').textContent = ver;
+            $('apkVerBadge').style.display = 'inline-block';
+          }
+        } catch {}
       }
       const custom = await loadCustomPayload();
       const seed = window.__SEED_DATA__;
