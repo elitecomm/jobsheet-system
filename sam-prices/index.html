@@ -1670,6 +1670,7 @@ window.GSPN_DATA = {"fetchedAt":"2026-12-08 15:11:28","currency":"INR","totalMod
     const PAGE_SIZE = 100;
 
     let selectedSkuIdx = 0;
+    let selectedSkuAll = false;
     const quoteCart = new Map(); // pIdx -> qty
     let syncGeneration = 0;
 
@@ -2368,14 +2369,26 @@ window.GSPN_DATA = {"fetchedAt":"2026-12-08 15:11:28","currency":"INR","totalMod
       const base = document.getElementById("baseModelSelect").value;
       const skus = modelsList.map((m, idx) => ({ m, idx })).filter(x => x.m[1] === base);
       const sel = document.getElementById("skuSelect");
-      sel.innerHTML = skus.map(x => `<option value="${x.idx}">${esc(x.m[3] || "Default")} — ${esc(x.m[0])}</option>`).join("");
+      const allOpt = skus.length > 1
+        ? `<option value="ALL">All Variants (${skus.length} SKUs)</option>`
+        : "";
+      sel.innerHTML = allOpt + skus.map(x => `<option value="${x.idx}">${esc(x.m[3] || "Default")} — ${esc(x.m[0])}</option>`).join("");
       syncSearchSelect("skuSelect");
       onSkuChange();
     }
 
     function onSkuChange() {
       syncSearchSelect("skuSelect");
-      selectedSkuIdx = parseInt(document.getElementById("skuSelect").value, 10) || 0;
+      const val = document.getElementById("skuSelect").value;
+      if (val === "ALL") {
+        const base = document.getElementById("baseModelSelect").value;
+        const firstIdx = modelsList.findIndex(m => m[1] === base);
+        selectedSkuIdx = firstIdx >= 0 ? firstIdx : 0;
+        selectedSkuAll = true;
+      } else {
+        selectedSkuIdx = parseInt(val, 10) || 0;
+        selectedSkuAll = false;
+      }
       renderSelectedModelBom();
     }
 
@@ -2719,8 +2732,25 @@ window.GSPN_DATA = {"fetchedAt":"2026-12-08 15:11:28","currency":"INR","totalMod
       const cat = document.getElementById("modelCategoryFilter").value;
       const q = document.getElementById("bomFilterInput").value.trim().toUpperCase();
 
-      document.getElementById("modelBomTitle").innerText = `${m[2] ? m[2] + " • " : ""}${m[1]} (${m[3] || m[0]})`;
-      const pIdxs = (m[5] || []).filter(pIdx => {
+      const activeSkus = selectedSkuAll ? modelsList.filter(x => x[1] === m[1]) : [m];
+      const isAllMode = selectedSkuAll && activeSkus.length > 1;
+      const skuCoverage = new Map();
+      activeSkus.forEach(skuM => {
+        const lbl = skuM[3] || skuM[0];
+        (skuM[5] || []).forEach(pIdx => {
+          if (!skuCoverage.has(pIdx)) skuCoverage.set(pIdx, { count: 0, colors: new Set() });
+          const entry = skuCoverage.get(pIdx);
+          entry.count += 1;
+          entry.colors.add(lbl);
+        });
+      });
+      const rawPIdxs = Array.from(skuCoverage.keys());
+
+      document.getElementById("modelBomTitle").innerText = isAllMode
+        ? `${m[2] ? m[2] + " • " : ""}${m[1]} (All ${activeSkus.length} Variants)`
+        : `${m[2] ? m[2] + " • " : ""}${m[1]} (${m[3] || m[0]})`;
+
+      const pIdxs = rawPIdxs.filter(pIdx => {
         const pt = partsList[pIdx];
         if (!pt) return false;
         if (mainOnly && !pt[8]) return false;
@@ -2736,7 +2766,9 @@ window.GSPN_DATA = {"fetchedAt":"2026-12-08 15:11:28","currency":"INR","totalMod
       if (bomSort && bomSort.key) {
         pIdxs.sort((a, b) => comparePartIndices(a, b, bomSort.key, bomSort.dir));
       }
-      document.getElementById("modelBomSub").innerText = `SKU: ${m[0]}  |  Series: ${m[4]}  |  Showing ${pIdxs.length} of ${(m[5] || []).length} BOM parts`;
+      document.getElementById("modelBomSub").innerText = isAllMode
+        ? `All ${activeSkus.length} SKUs  |  Series: ${m[4]}  |  Showing ${pIdxs.length} of ${rawPIdxs.length} unique BOM parts`
+        : `SKU: ${m[0]}  |  Series: ${m[4]}  |  Showing ${pIdxs.length} of ${rawPIdxs.length} BOM parts`;
 
       const tbody = document.getElementById("modelBomBody");
       if (pIdxs.length === 0) {
@@ -2757,6 +2789,10 @@ window.GSPN_DATA = {"fetchedAt":"2026-12-08 15:11:28","currency":"INR","totalMod
         const csInline = cs && cs.qty > 0
           ? `<div class="center-stock-line">My Stock: <strong>${cs.qty}</strong>${cs.eng > 0 ? ` (WH ${cs.wh} · Eng ${cs.eng})` : ""}${cs.loc ? ` · Bin ${esc(cs.loc)}` : ""}</div>`
           : "";
+        const cov = isAllMode ? skuCoverage.get(pIdx) : null;
+        const covInline = cov && cov.count < activeSkus.length
+          ? `<div class="center-stock-line" style="color:#475569;background:#f1f5f9;border-color:#cbd5e1;">In ${cov.count}/${activeSkus.length} SKUs: ${esc(Array.from(cov.colors).slice(0, 4).join(", "))}${cov.colors.size > 4 ? "…" : ""}</div>`
+          : "";
         const inAlts = needsStockAltHint(pIdx) ? getInStockAlternatives(pIdx) : [];
         const altInline = inAlts.length
           ? `<div><button type="button" class="alt-stock-pill no-print" onclick="openPartModal(${pIdx})">Alt in Stock ✓ (${inAlts.length}) · ${esc(inAlts[0].pt[0])}${inAlts[0].myQty > 0 ? " (" + inAlts[0].myQty + ")" : ""}</button></div>`
@@ -2768,7 +2804,7 @@ window.GSPN_DATA = {"fetchedAt":"2026-12-08 15:11:28","currency":"INR","totalMod
             </td>
             <td class="col-part"><button class="part-link" onclick="openPartModal(${pIdx})">${esc(pt[0])}</button></td>
             <td class="col-cat"><span class="cat-badge">${esc(pt[1])}</span></td>
-            <td class="col-desc">${esc(pt[2] || "—")}${csInline}${altInline}</td>
+            <td class="col-desc">${esc(pt[2] || "—")}${csInline}${covInline}${altInline}</td>
             <td class="right col-unit" data-label="Unit">
               <span class="price-pill ${edited ? "edited" : ""}" onclick="startEditPartPrice(this, ${pIdx})">₹${fmtINR(unit)}</span>
             </td>
