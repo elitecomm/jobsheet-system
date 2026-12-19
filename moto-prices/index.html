@@ -947,7 +947,7 @@
       const dedupe = (arr) => { const seen = new Set(); return arr.filter((x) => { const k = x.model_no + '|' + x.market_name; if (seen.has(k)) return false; seen.add(k); return true; }); };
 
       return function matchPart(rawModel, description) {
-        for (const [txt, lbl] of [[rawModel, 'model_xt'], [description, 'desc_xt']]) {
+        for (const [txt, lbl] of [[description, 'desc_xt'], [rawModel, 'model_xt']]) {
           const xt = extractXtCodes(txt);
           if (xt.full.length) { const hits = []; xt.full.forEach((c) => { if (byXtFull.has(c)) hits.push(...byXtFull.get(c)); }); if (hits.length) return [dedupe(hits), lbl]; }
           if (xt.base.length) { const hits = []; xt.base.forEach((c) => { if (byXtBase.has(c)) hits.push(...byXtBase.get(c)); }); if (hits.length) return [dedupe(hits), lbl + '_base']; }
